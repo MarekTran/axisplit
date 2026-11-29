@@ -26,7 +26,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0  # every commit, not only the last
-      - uses: cachix/install-nix-action@v31
+      - uses: cachix/install-nix-action@v32
       - run: nix run --inputs-from . nixpkgs#gitleaks -- git --redact --no-banner --verbose .
 
   trivy:
@@ -34,7 +34,7 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
-      - uses: cachix/install-nix-action@v31
+      - uses: cachix/install-nix-action@v32
       # Python dependencies (uv.lock), the Dockerfile and secrets in the tree. Fails on high and
       # critical findings that have a fix. Nix-built packages are out of its reach: they're
       # updated with flake.lock.
