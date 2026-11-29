@@ -20,7 +20,7 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
-      - uses: astral-sh/setup-uv@v10.3.3  # no floating major tag
+      - uses: astral-sh/setup-uv@v10.4.0  # no floating major tag
         with:
           enable-cache: true
       - run: uv sync --locked --all-extras
@@ -35,7 +35,7 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
-      - uses: cachix/install-nix-action@v31
+      - uses: cachix/install-nix-action@v32
       - run: nix flake check
       # The app as `nix run`, NixOS and the Docker image run it. The decision model's package is
       # evaluated above; building it would fetch its 1.1 GB of weights on every run.
